@@ -18,6 +18,7 @@ const SUPPORTED_EVENTS = [
   'issues',
   'issue_comment',
   'pull_request',
+  'pull_request_target',
   'pull_request_review',
   'pull_request_review_comment'
 ]
@@ -32,6 +33,7 @@ function eventBody(): string {
   const payload = github.context.payload
   switch (github.context.eventName) {
     case 'pull_request':
+    case 'pull_request_target':
       return (payload as PullRequestEvent).pull_request?.body ?? ''
     case 'pull_request_review':
       return (payload as PullRequestReviewEvent).review?.body ?? ''
